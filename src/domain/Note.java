@@ -11,7 +11,7 @@ public record Note(
         String title,
         String topic,
         String description,
-        Path filePath,
+        String filePath,
         Instant lastEdited
 ) implements Serializable
 {

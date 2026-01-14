@@ -10,7 +10,7 @@ public record Course(
         String name,
         String longName,
         String ects,
-        Path folderPath
+        String folderPath
 ) implements Serializable
 {
 }
