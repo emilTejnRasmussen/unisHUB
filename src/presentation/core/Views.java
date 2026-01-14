@@ -2,9 +2,9 @@ package presentation.core;
 
 public enum Views
 {
-    MAIN("main"),
-    DASHBOARD("dashboard"),
-    SEMESTER("semester");
+    MAIN("Main"),
+    DASHBOARD("Dashboard"),
+    SEMESTER("Semester");
 
     private final String view;
 
