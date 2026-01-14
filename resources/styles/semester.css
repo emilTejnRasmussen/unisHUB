@@ -1,0 +1,25 @@
+.course-card {
+    -fx-background-color: #f4f6fa;
+    -fx-background-radius: 10;
+    -fx-padding: 12;
+}
+
+/* Remove the grey border + default inset background */
+.scroll-pane {
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+}
+
+/* The viewport often has its own background */
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Keep your focus-ring removal */
+.scroll-pane:focused,
+.flow-pane:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
