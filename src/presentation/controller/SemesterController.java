@@ -115,8 +115,7 @@ public class SemesterController implements ConfigurableController, SetStringArgu
                     semesterID,
                     input.name(),
                     input.longName(),
-                    input.ects(),
-                    input.folderPath()
+                    input.ects()
             );
         });
 
@@ -159,20 +158,6 @@ public class SemesterController implements ConfigurableController, SetStringArgu
         TextField ectsField = new TextField();
         ectsField.setPromptText("e.g. 10");
 
-        TextField folderField = new TextField();
-        folderField.setEditable(false);
-
-        Button browseButton = new Button("Browse...");
-        DirectoryChooser chooser = new DirectoryChooser();
-
-        browseButton.setOnAction(e -> {
-            var dir = chooser.showDialog(dialog.getOwner());
-            if (dir != null)
-            {
-                folderField.setText(dir.getAbsolutePath());
-            }
-        });
-
         GridPane grid = new GridPane();
         grid.setHgap(10);
         grid.setVgap(10);
@@ -186,10 +171,6 @@ public class SemesterController implements ConfigurableController, SetStringArgu
 
         grid.add(new Label("ECTS:"), 0, 2);
         grid.add(ectsField, 1, 2);
-
-        grid.add(new Label("Folder:"), 0, 3);
-        grid.add(folderField, 1, 3);
-        grid.add(browseButton, 2, 3);
 
         dialog.getDialogPane().setContent(grid);
 
@@ -212,15 +193,10 @@ public class SemesterController implements ConfigurableController, SetStringArgu
         dialog.setResultConverter(btn -> {
             if (btn == addButtonType)
             {
-                Path folder = folderField.getText().isBlank()
-                        ? null
-                        : Path.of(folderField.getText());
-
                 return new CourseInput(
                         nameField.getText().trim(),
                         longNameField.getText().trim(),
-                        ectsField.getText().trim(),
-                        folder
+                        ectsField.getText().trim()
                 );
             }
             return null;

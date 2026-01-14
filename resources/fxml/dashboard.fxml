@@ -17,4 +17,5 @@
     </Label>
     <Button mnemonicParsing="false" onAction="#onAddSemester" text="Add semester" />
    <Button mnemonicParsing="false" onAction="#onRemoveSemester" text="Remove semester" />
+   <Button mnemonicParsing="false" onAction="#onAddTestData" text="Add testData" />
 </VBox>

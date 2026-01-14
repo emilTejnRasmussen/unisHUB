@@ -30,7 +30,7 @@ public class CourseService
                 .toList();
     }
 
-    public void addCourse(UUID semesterId, String name, String longName, String ects, Path folderPath)
+    public void addCourse(UUID semesterId, String name, String longName, String ects)
     {
         UUID id = UUID.randomUUID();
         Semester semester = state.getSemesters().stream()
