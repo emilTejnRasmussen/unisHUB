@@ -1,6 +1,7 @@
 package presentation.controller;
 
 import domain.Course;
+import domain.Note;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -15,7 +16,8 @@ import java.util.Optional;
 
 public class CourseController implements ConfigurableController
 {
-
+    @FXML
+    private ListView<Note> notesList;
     @FXML
     private Label courseNameLbl;
 
@@ -35,10 +37,20 @@ public class CourseController implements ConfigurableController
     public void setCurrentCourse(Course course){
         this.course = course;
         courseNameLbl.setText(course.name());
+        notesList.setItems(ctx.ui().notes);
     }
 
     public void onNewNote()
     {
+        var result = showAddNoteDialog();
+        result.ifPresent(input -> {
+            ctx.notes().createNote(
+                    course.id(),
+                    input.title(),
+                    input.topic(),
+                    input.description()
+            );
+        });
     }
 
     public void onOpenNote()

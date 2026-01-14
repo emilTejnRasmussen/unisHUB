@@ -43,7 +43,7 @@
                    <TextField prefHeight="35.0" prefWidth="378.0" promptText="Search notes..." />
                    <Button mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" text="Search" />
                </HBox>
-               <ListView VBox.vgrow="ALWAYS" />
+               <ListView fx:id="notesList" VBox.vgrow="ALWAYS" />
                <HBox prefWidth="200.0" spacing="15.0">
                    <Button mnemonicParsing="false" onAction="#onNewNote" prefHeight="40.0" prefWidth="200.0" text="New note" />
                    <Button mnemonicParsing="false" onAction="#onOpenNote" prefHeight="40.0" prefWidth="200.0" text="Open" />
