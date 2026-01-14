@@ -26,12 +26,12 @@ public class MainController implements ConfigurableController
 
     public void initialize()
     {
-        semesterList.getSelectionModel().selectedItemProperty().addListener(((obs, old, cur) -> {
-            if (ctx != null && cur != null)
-            {
+        semesterList.setOnMouseClicked(e -> {
+            var cur = semesterList.getSelectionModel().getSelectedItem();
+            if (ctx != null && cur != null) {
                 ViewManager.setView(Views.SEMESTER, cur.id().toString());
             }
-        }));
+        });
 
         semesterList.setCellFactory(lv -> new ListCell<>() {
             @Override
@@ -55,6 +55,8 @@ public class MainController implements ConfigurableController
 
     public void onLogoClicked()
     {
+        semesterList.getSelectionModel().clearSelection();
+        semesterList.getFocusModel().focus(-1);
         ViewManager.setView(Views.DASHBOARD);
     }
 

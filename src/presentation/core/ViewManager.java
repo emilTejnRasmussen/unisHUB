@@ -1,14 +1,17 @@
 package presentation.core;
 
+import domain.Course;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+import presentation.controller.CourseController;
 
 import java.io.IOException;
 import java.util.Objects;
+import java.util.UUID;
 
 public class ViewManager {
 
@@ -70,6 +73,29 @@ public class ViewManager {
 
             if (controller instanceof SetStringArgument){
                 ((SetStringArgument) controller).setArgument(argument);
+            }
+
+            mainLayout.setCenter(centerView);
+        } catch (IOException e) {
+            Alert error = new Alert(Alert.AlertType.ERROR, "Cannot find view '" + view.getView() + "'.");
+            error.show();
+        }
+    }
+
+    public static void setView(Views view, Course course)
+    {
+        try
+        {
+            FXMLLoader loader = new FXMLLoader(ViewManager.class.getResource(view.getView()));
+            Parent centerView = loader.load();
+
+            Object controller = loader.getController();
+            if (configurator != null) {
+                configurator.configure(controller);
+            }
+
+            if (controller instanceof CourseController ctrl){
+                ctrl.setCurrentCourse(course);
             }
 
             mainLayout.setCenter(centerView);

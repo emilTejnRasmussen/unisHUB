@@ -6,9 +6,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
-import presentation.core.AppContext;
-import presentation.core.ConfigurableController;
-import presentation.core.SetStringArgument;
+import presentation.core.*;
 
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -83,7 +81,7 @@ public class CourseCardController
 
     public void onSeeCourseInfo()
     {
-        System.out.println("See card info: " + course);
+        ViewManager.setView(Views.COURSE, course);
     }
     public UUID getCourseId() { return course.id(); }
 

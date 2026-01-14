@@ -1,7 +1,6 @@
 package domain;
 
 import java.io.Serializable;
-import java.nio.file.Path;
 import java.time.Instant;
 import java.util.UUID;
 

@@ -4,7 +4,8 @@ public enum Views
 {
     MAIN("Main"),
     DASHBOARD("Dashboard"),
-    SEMESTER("Semester");
+    SEMESTER("Semester"),
+    COURSE("Course");
 
     private final String view;
 

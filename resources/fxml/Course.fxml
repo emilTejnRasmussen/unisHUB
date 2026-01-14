@@ -1,14 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
-
-</AnchorPane>
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="900.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="presentation.controller.CourseController">
+   <top>
+      <Label fx:id="courseNameLbl" text="COURSE_NAME_VALUE" BorderPane.alignment="CENTER">
+         <font>
+            <Font size="48.0" />
+         </font>
+         <padding>
+            <Insets bottom="10.0" />
+         </padding>
+      </Label>
+   </top>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+   <center>
+       <SplitPane dividerPositions="0.39044289044289043" BorderPane.alignment="CENTER">
+           <VBox prefHeight="830.0" prefWidth="318.0" spacing="20.0">
+               <padding>
+                   <Insets left="5.0" right="5.0" />
+               </padding>
+               <Label text="Notes:">
+                   <font>
+                       <Font size="18.0" />
+                   </font>
+               </Label>
+               <HBox spacing="10.0">
+                   <TextField prefHeight="35.0" prefWidth="378.0" promptText="Search notes..." />
+                   <Button mnemonicParsing="false" prefHeight="35.0" prefWidth="200.0" text="Search" />
+               </HBox>
+               <ListView VBox.vgrow="ALWAYS" />
+               <HBox prefWidth="200.0" spacing="15.0">
+                   <Button mnemonicParsing="false" onAction="#onNewNote" prefHeight="40.0" prefWidth="200.0" text="New note" />
+                   <Button mnemonicParsing="false" onAction="#onOpenNote" prefHeight="40.0" prefWidth="200.0" text="Open" />
+                   <Button mnemonicParsing="false" onAction="#onRevealNoteFolder" prefHeight="40.0" prefWidth="200.0" text="Folder" />
+                   <Button mnemonicParsing="false" onAction="#onDeleteNote" prefHeight="40.0" prefWidth="200.0" text="Delete" />
+               </HBox>
+           </VBox>
+           <TabPane prefHeight="778.0" prefWidth="461.0" tabClosingPolicy="UNAVAILABLE">
+               <Tab text="Preview">
+                   <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="482.0" />
+               </Tab>
+               <Tab text="Tasks">
+                   <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+               </Tab>
+               <Tab text="Links">
+                   <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+               </Tab>
+           </TabPane>
+       </SplitPane>
+   </center>
+</BorderPane>
