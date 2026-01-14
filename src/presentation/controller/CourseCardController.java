@@ -1,6 +1,7 @@
 package presentation.controller;
 
 import domain.Course;
+import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
@@ -10,6 +11,7 @@ import presentation.core.ConfigurableController;
 import presentation.core.SetStringArgument;
 
 import java.util.UUID;
+import java.util.function.Consumer;
 
 public class CourseCardController
 {
@@ -23,6 +25,7 @@ public class CourseCardController
     private Label ECTSValueLbl;
 
     private Course course;
+    private Consumer<Course> onSelected;
 
     public void populateCard(Course course) {
         courseNameLbl.setText(course.name());
@@ -30,6 +33,18 @@ public class CourseCardController
         longCourseNameLbl.setText(course.longName());
         applyCourseColor(course.id().toString());
         this.course = course;
+
+        cardRoot.setOnMouseClicked(e -> {
+            if (onSelected != null) onSelected.accept(course);
+        });
+    }
+
+    public void setOnSelected(Consumer<Course> onSelected) {
+        this.onSelected = onSelected;
+    }
+
+    public void setSelected(boolean selected) {
+        cardRoot.pseudoClassStateChanged(PseudoClass.getPseudoClass("selected"), selected);
     }
 
     private void applyCourseColor(String key) {
@@ -70,4 +85,6 @@ public class CourseCardController
     {
         System.out.println("See card info: " + course);
     }
+    public UUID getCourseId() { return course.id(); }
+
 }

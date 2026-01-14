@@ -2,6 +2,8 @@ package presentation.controller;
 
 import domain.Course;
 import domain.Semester;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -18,6 +20,7 @@ import presentation.input.CourseInput;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -34,6 +37,9 @@ public class SemesterController implements ConfigurableController, SetStringArgu
     private AppContext ctx;
     private UUID semesterID;
     private List<Course> courses;
+    private final ObjectProperty<Course> selectedCourse = new SimpleObjectProperty<>();
+    private final List<CourseCardController> cardControllers = new ArrayList<>();
+
 
     public void initialize()
     {
@@ -63,6 +69,7 @@ public class SemesterController implements ConfigurableController, SetStringArgu
     private void refreshCards()
     {
         flowPane.getChildren().clear();
+        cardControllers.clear();
 
         courses.forEach(c -> {
             try
@@ -71,8 +78,11 @@ public class SemesterController implements ConfigurableController, SetStringArgu
                 VBox card = loader.load();
                 var ctrl = loader.getController();
 
-                if (ctrl instanceof ConfigurableController confCtrl) confCtrl.configure(ctx);
-                if (ctrl instanceof CourseCardController stringCtrl) stringCtrl.populateCard(c);
+                if (ctrl instanceof CourseCardController cardCtrl) {
+                    cardCtrl.populateCard(c);
+                    cardCtrl.setOnSelected(this::selectCourse);
+                    cardControllers.add(cardCtrl);
+                }
 
                 flowPane.getChildren().add(card);
 
@@ -81,6 +91,20 @@ public class SemesterController implements ConfigurableController, SetStringArgu
                 throw new RuntimeException("Failed to load card for course " + c.id(), e);
             }
         });
+
+        updateSelectionHighlight();
+    }
+
+    private void selectCourse(Course course) {
+        selectedCourse.set(course);
+        updateSelectionHighlight();
+    }
+
+    private void updateSelectionHighlight() {
+        UUID selId = selectedCourse.get() == null ? null : selectedCourse.get().id();
+        for (CourseCardController cc : cardControllers) {
+            cc.setSelected(selId != null && selId.equals(cc.getCourseId()));
+        }
     }
 
     public void onAddCourse()
@@ -102,8 +126,13 @@ public class SemesterController implements ConfigurableController, SetStringArgu
 
     public void onDeleteCourse()
     {
-        ctx.courses().getCoursesForSemester(semesterID).forEach(c -> ctx.courses().deleteCourse(c.id()));
+        Course sel = selectedCourse.get();
+        if (sel == null) return;
+
+        ctx.courses().deleteCourse(sel.id());
+
         courses = ctx.courses().getCoursesForSemester(semesterID);
+        selectedCourse.set(null);
         refreshCards();
     }
 
